@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina CRM | The Future of Relationships</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <header class="glass-panel header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Lumina CRM</h1>
+            </div>
+            <div class="header-actions">
+                <button id="add-btn" class="btn btn-primary">
+                    + Add Customer
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Auth Screen Removed -->
+
+            <div id="loading-state" class="state-container">
+                <div class="spinner"></div>
+                <p>Loading your ecosystem...</p>
+            </div>
+
+            <div id="empty-state" class="state-container hidden">
+                <div class="empty-icon">✨</div>
+                <h2>A Blank Canvas</h2>
+                <p>Your CRM is currently empty. Start building your network by adding your first customer.</p>
+                <button id="empty-add-btn" class="btn btn-secondary">Create First Lead</button>
+            </div>
+
+            <div id="customers-grid" class="customers-grid hidden">
+                <!-- Customer cards will be dynamically injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit -->
+    <div id="customer-modal" class="modal-overlay">
+        <div class="glass-panel modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">New Customer</h2>
+                <button id="close-modal" class="btn-icon">&times;</button>
+            </div>
+            <form id="customer-form">
+                <input type="hidden" id="customer-id">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Jane Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="jane@example.com">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" placeholder="Acme Corp">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="Lead">Lead</option>
+                        <option value="Active">Active</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Additional details..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-btn" class="btn btn-text">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
